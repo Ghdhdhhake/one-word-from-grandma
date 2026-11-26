@@ -5,6 +5,10 @@ The program writes the one word grandma says — "Seconds" — to
 entry.txt in the output directory. Not a question, a command:
 when grandma says it, you take seconds.
 
+Gate: the output file must be UTF-8 text holding a single word
+of 1 to 30 characters (no spaces, no trailing newline). The
+program asserts the entry text fits that shape before writing.
+
 Python 3, standard library only. Deterministic: the same bytes
 are written on every run.
 """
@@ -12,6 +16,9 @@ are written on every run.
 import os
 
 ENTRY_TEXT = "Seconds"
+
+assert ENTRY_TEXT == ENTRY_TEXT.strip() and " " not in ENTRY_TEXT
+assert 1 <= len(ENTRY_TEXT) <= 30
 
 
 def main() -> None:
